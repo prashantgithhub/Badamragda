@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shahisip — Vrindavan Badam Ragda</title>
+<meta name="description" content="Shahisip Vrindavan Badam Ragda — royal almond ragda, slow-simmered the traditional way, served fresh in Goda Vihar, Vrindavan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Marcellus&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon: #2B0F12;
+    --maroon-deep: #190A0B;
+    --gold: #C9A04E;
+    --gold-bright: #E6C271;
+    --ember: #B5532A;
+    --cream: #F3E9DA;
+    --ivory: #FBF6EC;
+    --line: rgba(201,160,78,0.28);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--maroon-deep);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 6vw;
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1.4rem 6vw;
+    background:linear-gradient(to bottom, rgba(25,10,11,0.92), rgba(25,10,11,0));
+    transition:background 0.4s ease;
+  }
+  header.scrolled{ background:rgba(25,10,11,0.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+
+  .brandmark{
+    display:flex;
+    align-items:center;
+    gap:0.65rem;
+    font-family:'Marcellus', serif;
+    font-size:1.2rem;
+    letter-spacing:0.03em;
+  }
+  .brandmark .seal{
+    width:34px; height:34px;
+    border:1.5px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;
+    font-weight:700;
+    color:var(--gold-bright);
+    font-size:1.05rem;
+  }
+
+  nav ul{
+    display:flex;
+    gap:2.4rem;
+    list-style:none;
+  }
+  nav a{
+    font-size:0.82rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--cream);
+    opacity:0.85;
+    position:relative;
+    padding-bottom:4px;
+  }
+  nav a::after{
+    content:"";
+    position:absolute; left:0; bottom:0;
+    width:0; height:1px;
+    background:var(--gold-bright);
+    transition:width 0.3s ease;
+  }
+  nav a:hover::after, nav a:focus-visible::after{ width:100%; }
+  nav a:hover{ opacity:1; }
+
+  .nav-cta{
+    border:1px solid var(--gold);
+    padding:0.55rem 1.3rem;
+    border-radius:2px;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{ background:var(--gold); color:var(--maroon-deep); }
+
+  .menu-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:8rem 6vw 4rem;
+    background:
+      radial-gradient(ellipse 70% 50% at 70% 20%, rgba(181,83,42,0.18), transparent 60%),
+      radial-gradient(ellipse 60% 60% at 10% 90%, rgba(201,160,78,0.10), transparent 60%),
+      var(--maroon-deep);
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(201,160,78,0.035) 0px, rgba(201,160,78,0.035) 1px, transparent 1px, transparent 26px);
+    pointer-events:none;
+  }
+
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:780px;
+  }
+
+  .hero .eyebrow{ margin-bottom:1.4rem; opacity:0; animation:riseIn 0.9s ease forwards 0.1s; }
+
+  .hero h1{
+    font-size:clamp(3rem, 8vw, 6.4rem);
+    line-height:0.96;
+    color:var(--ivory);
+    opacity:0; animation:riseIn 1s ease forwards 0.25s;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold-bright);
+  }
+
+  .hero p.lede{
+    margin-top:1.6rem;
+    max-width:480px;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:rgba(243,233,218,0.78);
+    opacity:0; animation:riseIn 1s ease forwards 0.45s;
+  }
+
+  .hero-actions{
+    margin-top:2.6rem;
+    display:flex;
+    gap:1rem;
+    flex-wrap:wrap;
+    opacity:0; animation:riseIn 1s ease forwards 0.6s;
+  }
+
+  .btn-primary, .btn-ghost{
+    padding:0.95rem 2rem;
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border-radius:2px;
+    transition:all 0.25s ease;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--maroon-deep);
+    font-weight:600;
+  }
+  .btn-primary:hover{ background:var(--gold-bright); transform:translateY(-2px); }
+  .btn-ghost{
+    border:1px solid rgba(243,233,218,0.35);
+  }
+  .btn-ghost:hover{ border-color:var(--gold-bright); color:var(--gold-bright); }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .hero-seal{
+    position:absolute;
+    right:6vw; top:50%;
+    transform:translateY(-50%);
+    width:min(30vw, 340px);
+    aspect-ratio:1;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0.9;
+  }
+  .hero-seal::before{
+    content:"";
+    position:absolute; inset:14px;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+  .hero-seal .seal-text{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:var(--gold);
+    font-size:1.6rem;
+    text-align:center;
+    line-height:1.3;
+  }
+  @media (max-width:980px){ .hero-seal{ display:none; } }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:2.4rem; left:6vw;
+    display:flex; align-items:center; gap:0.7rem;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:rgba(243,233,218,0.55);
+  }
+  .scroll-cue .line{
+    width:36px; height:1px; background:var(--gold);
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding:7.5rem 0; position:relative; }
+  .section-head{ max-width:620px; margin-bottom:3.5rem; }
+  .section-head h2{ font-size:clamp(2.1rem, 4vw, 3.1rem); color:var(--ivory); margin-top:0.7rem; }
+  .section-head p{ margin-top:1rem; color:rgba(243,233,218,0.7); line-height:1.7; max-width:520px; }
+
+  .divider{
+    height:1px;
+    background:linear-gradient(to right, var(--gold) 0%, transparent 70%);
+    width:100%;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background:var(--maroon-deep); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:4rem;
+    align-items:start;
+  }
+  .about-figure{
+    aspect-ratio:4/5;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:
+      linear-gradient(160deg, rgba(201,160,78,0.14), rgba(181,83,42,0.10) 60%, transparent),
+      var(--maroon);
+    position:relative;
+    overflow:hidden;
+  }
+  .about-figure::after{
+    content:"Photograph placeholder";
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(243,233,218,0.4);
+    text-align:center;
+    padding:1rem;
+  }
+  .about-figure .ring{
+    position:absolute; inset:20%;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+
+  .about-copy p{ line-height:1.85; color:rgba(243,233,218,0.82); margin-bottom:1.2rem; font-size:1.02rem; }
+  .about-copy p:first-child{ font-size:1.18rem; color:var(--ivory); }
+
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1.5rem;
+    margin-top:2.4rem;
+    padding-top:2.2rem;
+    border-top:1px solid var(--line);
+  }
+  .stat-row .num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:2.4rem;
+    color:var(--gold-bright);
+  }
+  .stat-row .lbl{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.66rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(243,233,218,0.55);
+    margin-top:0.3rem;
+  }
+
+  /* ---------- MENU ---------- */
+  .menu{ background:var(--maroon); }
+  .menu-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .menu-item{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:1.6rem;
+    align-items:baseline;
+    padding:1.7rem 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left 0.3s ease;
+  }
+  .menu-item:hover{ padding-left:0.6rem; }
+  .menu-item .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    color:var(--gold);
+    letter-spacing:0.06em;
+    white-space:nowrap;
+  }
+  .menu-item h3{
+    font-size:1.5rem;
+    color:var(--ivory);
+    font-weight:500;
+  }
+  .menu-item .desc{
+    grid-column:2 / 3;
+    font-size:0.92rem;
+    color:rgba(243,233,218,0.62);
+    margin-top:0.4rem;
+    max-width:480px;
+  }
+  .menu-item .price{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--gold-bright);
+    font-size:1rem;
+    align-self:start;
+  }
+
+  .menu-note{
+    margin-top:2.5rem;
+    font-size:0.85rem;
+    color:rgba(243,233,218,0.5);
+    font-style:italic;
+  }
+
+  /* ---------- GALLERY STRIP ---------- */
+  .gallery{ background:var(--maroon-deep); padding-top:0; padding-bottom:7.5rem; }
+  .gallery-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .gallery-cell{
+    aspect-ratio:1;
+    background:var(--maroon);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.62rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:rgba(243,233,218,0.32);
+    position:relative;
+    overflow:hidden;
+  }
+  .gallery-cell::before{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 40%, rgba(201,160,78,0.12), transparent 70%);
+  }
+  @media (max-width:720px){ .gallery-strip{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- VISIT / LOCATION ---------- */
+  .visit{ background:var(--maroon); }
+  .visit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+  }
+  .visit-card{
+    border:1px solid var(--line);
+    padding:2.2rem;
+    border-radius:2px;
+  }
+  .visit-card h3{
+    font-size:1.3rem;
+    color:var(--gold-bright);
+    margin-bottom:1.1rem;
+  }
+  .visit-card .row{
+    display:flex;
+    justify-content:space-between;
+    padding:0.6rem 0;
+    border-bottom:1px solid rgba(201,160,78,0.14);
+    font-size:0.92rem;
+  }
+  .visit-card .row span:first-child{ color:rgba(243,233,218,0.55); }
+  .visit-card .row:last-child{ border-bottom:none; }
+
+  .map-frame{
+    border:1px solid var(--line);
+    border-radius:2px;
+    overflow:hidden;
+    min-height:320px;
+  }
+  .map-frame iframe{ width:100%; height:100%; min-height:320px; border:0; filter:grayscale(0.3) contrast(1.05); }
+
+  /* ---------- CONTACT / FOOTER CTA ---------- */
+  .cta{
+    background:linear-gradient(160deg, var(--maroon-deep), var(--maroon));
+    text-align:center;
+    padding:8rem 6vw;
+  }
+  .cta h2{
+    font-size:clamp(2.4rem, 6vw, 4.2rem);
+    color:var(--ivory);
+  }
+  .cta p{ margin:1.2rem auto 2.4rem; max-width:460px; color:rgba(243,233,218,0.7); }
+
+  footer{
+    background:var(--maroon-deep);
+    border-top:1px solid var(--line);
+    padding:3rem 6vw 2rem;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:2rem;
+    padding-bottom:2rem;
+  }
+  .footer-col h4{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:0.9rem;
+  }
+  .footer-col p, .footer-col a{
+    font-size:0.88rem;
+    color:rgba(243,233,218,0.65);
+    line-height:1.9;
+    display:block;
+  }
+  .footer-col a:hover{ color:var(--gold-bright); }
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding-top:1.4rem;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    font-size:0.76rem;
+    color:rgba(243,233,218,0.4);
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    nav ul{ display:none; }
+    .nav-cta{ display:none; }
+    .about-grid, .visit-grid{ grid-template-columns:1fr; }
+    .stat-row{ grid-template-columns:repeat(3,1fr); gap:1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="brandmark">
+    <span class="seal" aria-hidden="true">S</span>
+    <span>Shahisip</span>
+  </div>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#visit">Visit</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="#visit" class="nav-cta">Find Us</a>
+</header>
+
+<main>
+
+  <section class="hero">
+    <span class="eyebrow">Goda Vihar · Vrindavan</span>
+    <div class="hero-inner">
+      <span class="eyebrow">Est. in the lanes beside Ganguram Foods</span>
+      <h1>Royal sips of <em>badam ragda</em>, simmered slow.</h1>
+      <p class="lede">Shahisip serves Vrindavan's classic almond ragda the traditional way — thick, warm, and finished with a hand of saffron and crushed badam, bowl after bowl.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">See the Menu</a>
+        <a href="#visit" class="btn-ghost">Get Directions</a>
+      </div>
+    </div>
+    <div class="hero-seal" aria-hidden="true">
+      <span class="seal-text">since<br>the streets<br>of Vrindavan</span>
+    </div>
+    <div class="scroll-cue"><span class="line"></span> Scroll</div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal about-figure"><div class="ring"></div></div>
+        <div class="reveal about-copy">
+          <span class="eyebrow">Our Story</span>
+          <h2 style="margin:0.7rem 0 1.6rem;">A bowl worth the walk</h2>
+          <p>Badam ragda has been a Vrindavan staple for generations — a thick, milky, spiced preparation built around almonds, simmered for hours until it turns rich and velvety.</p>
+          <p>At Shahisip, we keep to the old method: full-fat milk, real badam, slow heat, and a finish of saffron and dry fruit. No shortcuts, no syrups — just the version locals grew up on, served fresh beside Ganguram Foods in Goda Vihar.</p>
+          <div class="stat-row">
+            <div><div class="num">100%</div><div class="lbl">Fresh, daily batch</div></div>
+            <div><div class="num">3+ hrs</div><div class="lbl">Slow simmered</div></div>
+            <div><div class="num">No.1</div><div class="lbl">Local favourite</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Menu</span>
+        <h2>What's in the bowl</h2>
+        <p>A short, focused menu — placeholder pricing shown below, swap in your own anytime.</p>
+      </div>
+      <div class="menu-list">
+        <div class="menu-item reveal">
+          <span class="tag">Signature</span>
+          <div><h3>Shahi Badam Ragda</h3><p class="desc">Our original — full-cream milk, whole almonds, saffron, and a dusting of crushed pistachio.</p></div>
+          <span class="price">₹ 60</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="tag">Classic</span>
+          <div><h3>Plain Badam Ragda</h3><p class="desc">The everyday version — lighter on dry fruit, same slow-cooked depth.</p></div>
+          <span class="price">₹ 40</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="tag">Seasonal</span>
+          <div><h3>Kesar Malai Ragda</h3><p class="desc">Extra saffron, extra malai — our winter special, served piping hot.</p></div>
+          <span class="price">₹ 70</span>
+        </div>
+        <div class="menu-item reveal">
+          <span class="tag">Add-on</span>
+          <div><h3>Dry Fruit Topping</h3><p class="desc">A generous handful of mixed almonds, pistachio, and cashew on top.</p></div>
+          <span class="price">₹ 20</span>
+        </div>
+      </div>
+      <p class="menu-note">* Prices shown are placeholders — update with your actual rates before publishing.</p>
+    </div>
+  </section>
+
+  <section class="gallery" aria-label="Gallery">
+    <div class="gallery-strip">
+      <div class="gallery-cell reveal">Photo placeholder</div>
+      <div class="gallery-cell reveal">Photo placeholder</div>
+      <div class="gallery-cell reveal">Photo placeholder</div>
+      <div class="gallery-cell reveal">Photo placeholder</div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Visit Us</span>
+        <h2>Find the stall</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="reveal visit-card">
+          <h3>Details</h3>
+          <div class="row"><span>Address</span><span>Goda Vihar, beside Ganguram Foods, Vrindavan, UP 281121</span></div>
+          <div class="row"><span>Hours</span><span>10:00 AM – 10:00 PM, daily</span></div>
+          <div class="row"><span>Phone</span><span>+91 00000 00000</span></div>
+          <div class="row"><span>Plus Code</span><span>HPH2+V54</span></div>
+        </div>
+        <div class="reveal map-frame">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=HPH2%2BV54+Vrindavan&output=embed"
+            title="Map to Shahisip Vrindavan Badam Ragda"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <span class="eyebrow">Come find us</span>
+    <h2 class="reveal">Hot, fresh, and waiting.</h2>
+    <p class="reveal">Walk in any evening — we're a two-minute stroll from Ganguram Foods in Goda Vihar.</p>
+    <a href="https://maps.app.goo.gl/uiT26TWjVoD2MiER7" class="btn-primary reveal" target="_blank" rel="noopener">Open in Google Maps</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Shahisip</h4>
+        <p>Vrindavan Badam Ragda<br>Goda Vihar, Vrindavan, UP</p>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <p>Daily — 10 AM to 10 PM</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+        <a href="https://maps.app.goo.gl/uiT26TWjVoD2MiER7" target="_blank" rel="noopener">View on Maps</a>
+      </div>
+    </div>
+    <div class="footer-bottom wrap" style="padding:0;">
+      <span>© 2026 Shahisip Vrindavan Badam Ragda</span>
+      <span>Built for the bowl that started it all</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header background on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive:true });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15 });
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(el=>el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
